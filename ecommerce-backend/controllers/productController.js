@@ -47,7 +47,8 @@ export const createProduct = async (req, res) => {
       description: 'Enter product description here',
       category: 'Electronics',
       stock: 0,
-      images: [{ url: 'https://via.placeholder.com/300', public_id: 'sample' }],
+      // FIXED: Replaced the broken via.placeholder.com link with a working one
+      images: [{ url: 'https://placehold.co/300x300/png', public_id: 'sample' }],
     });
 
     const createdProduct = await product.save();

@@ -50,6 +50,14 @@ const Navbar = () => {
               )}
             </Link>
 
+            {/* Admin Panel Button - Now explicitly visible on the main navbar */}
+            {isAdmin && (
+              <Link to="/admin/dashboard" className="flex items-center hover:text-primary transition">
+                <LayoutDashboard className="w-5 h-5 mr-1" />
+                <span>Admin</span>
+              </Link>
+            )}
+
             {isAuthenticated ? (
               <div className="relative">
                 <button 
@@ -63,11 +71,6 @@ const Navbar = () => {
                 {dropdownOpen && (
                   <div className="absolute right-0 mt-2 w-48 bg-white text-gray-800 rounded-md shadow-xl py-2 z-50">
                     <Link to="/profile" className="block px-4 py-2 hover:bg-gray-100" onClick={() => setDropdownOpen(false)}>Profile</Link>
-                    {isAdmin && (
-                      <Link to="/admin/dashboard" className="block px-4 py-2 hover:bg-gray-100" onClick={() => setDropdownOpen(false)}>
-                        <div className="flex items-center"><LayoutDashboard className="w-4 h-4 mr-2"/> Admin Panel</div>
-                      </Link>
-                    )}
                     <button onClick={handleLogout} className="w-full text-left px-4 py-2 hover:bg-gray-100 flex items-center text-red-600">
                       <LogOut className="w-4 h-4 mr-2" /> Logout
                     </button>
@@ -88,6 +91,32 @@ const Navbar = () => {
             </button>
           </div>
         </div>
+
+        {/* Mobile Menu Dropdown */}
+        {isOpen && (
+          <div className="md:hidden pb-4 space-y-2 border-t border-gray-600 pt-2">
+            <Link to="/cart" className="block px-4 py-2 hover:bg-gray-700 rounded" onClick={() => setIsOpen(false)}>
+              Cart ({cartCount})
+            </Link>
+            {isAdmin && (
+              <Link to="/admin/dashboard" className="block px-4 py-2 hover:bg-gray-700 rounded text-primary" onClick={() => setIsOpen(false)}>
+                Admin Panel
+              </Link>
+            )}
+            {isAuthenticated ? (
+              <>
+                <Link to="/profile" className="block px-4 py-2 hover:bg-gray-700 rounded" onClick={() => setIsOpen(false)}>Profile</Link>
+                <button onClick={() => { handleLogout(); setIsOpen(false); }} className="w-full text-left px-4 py-2 text-red-400 hover:bg-gray-700 rounded">
+                  Logout
+                </button>
+              </>
+            ) : (
+              <Link to="/login" className="block px-4 py-2 hover:bg-gray-700 rounded" onClick={() => setIsOpen(false)}>
+                Login
+              </Link>
+            )}
+          </div>
+        )}
       </div>
     </nav>
   );

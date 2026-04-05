@@ -18,6 +18,10 @@ import Checkout from './pages/private/Checkout';
 
 // Admin Pages
 import AdminDashboard from './pages/admin/AdminDashboard';
+import ProductList from './pages/admin/ProductList';
+import OrderList from './pages/admin/OrderList';
+import UserList from './pages/admin/UserList';
+import ProductEdit from './pages/admin/ProductEdit'; // ✅ ADD THIS
 
 function App() {
   const { isAuthenticated, isAdmin } = useAuth();
@@ -30,14 +34,14 @@ function App() {
         
         <main className="flex-grow container mx-auto px-4 py-8">
           <Routes>
-            {/* Public Routes (Anyone can access) */}
+            {/* Public Routes */}
             <Route path="/" element={<Home />} />
             <Route path="/product/:id" element={<ProductDetails />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/login" element={<Login />} />
             <Route path="/register" element={<Register />} />
 
-            {/* Protected Routes (Must be logged in) */}
+            {/* Protected Routes */}
             <Route 
               path="/profile" 
               element={isAuthenticated ? <div>Profile Page</div> : <Navigate to="/login" />} 
@@ -47,12 +51,29 @@ function App() {
               element={isAuthenticated ? <Checkout /> : <Navigate to="/login?redirect=/checkout" />} 
             />
 
-            {/* Admin Routes (Must be logged in AND an Admin) */}
+            {/* Admin Routes */}
             <Route 
               path="/admin/dashboard" 
               element={isAuthenticated && isAdmin ? <AdminDashboard /> : <Navigate to="/" />} 
             />
-            {/* You can add your other admin routes here later (e.g., /admin/productlist) */}
+            <Route 
+              path="/admin/productlist" 
+              element={isAuthenticated && isAdmin ? <ProductList /> : <Navigate to="/" />} 
+            />
+            <Route 
+              path="/admin/orderlist" 
+              element={isAuthenticated && isAdmin ? <OrderList /> : <Navigate to="/" />} 
+            />
+            <Route 
+              path="/admin/userlist" 
+              element={isAuthenticated && isAdmin ? <UserList /> : <Navigate to="/" />} 
+            />
+
+            {/* ✅ NEW: Product Edit Route */}
+            <Route 
+              path="/admin/product/:id/edit" 
+              element={isAuthenticated && isAdmin ? <ProductEdit /> : <Navigate to="/" />} 
+            />
           </Routes>
         </main>
         
