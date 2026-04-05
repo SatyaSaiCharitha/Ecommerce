@@ -1,13 +1,26 @@
 import Order from '../models/Order.js';
 
-// @desc    Create new order
-// @route   POST /api/orders
+
+
 export const addOrderItems = async (req, res) => {
   try {
-    const { orderItems, shippingAddress, paymentMethod, itemsPrice, taxPrice, shippingPrice, totalPrice } = req.body;
+    const { 
+      orderItems, 
+      shippingAddress, 
+      paymentMethod, 
+      itemsPrice, 
+      taxPrice, 
+      shippingPrice, 
+      totalPrice 
+    } = req.body;
 
-    if (orderItems && orderItems.length === 0) {
+    if (!orderItems || orderItems.length === 0) {
       return res.status(400).json({ message: 'No order items' });
+    }
+
+    // Defensive check for req.user
+    if (!req.user) {
+      return res.status(401).json({ message: 'User not found in request' });
     }
 
     const order = new Order({
@@ -24,10 +37,11 @@ export const addOrderItems = async (req, res) => {
     const createdOrder = await order.save();
     res.status(201).json(createdOrder);
   } catch (error) {
+    // If a 500 error occurs here, it will now print the specific validation error
     res.status(500).json({ message: error.message });
   }
 };
-
+// ... rest of the file stays the same
 // @desc    Get logged in user orders
 // @route   GET /api/orders/myorders
 export const getMyOrders = async (req, res) => {

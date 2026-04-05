@@ -1,3 +1,4 @@
+// ecommerce-backend/models/Order.js
 import mongoose from 'mongoose';
 
 const orderSchema = new mongoose.Schema({
@@ -19,6 +20,10 @@ const orderSchema = new mongoose.Schema({
   },
   paymentMethod: { type: String, required: true },
   paymentResult: { id: String, status: String, update_time: String, email_address: String },
+  // ADDED MISSING PRICE FIELDS
+  itemsPrice: { type: Number, required: true, default: 0.0 },
+  taxPrice: { type: Number, required: true, default: 0.0 },
+  shippingPrice: { type: Number, required: true, default: 0.0 },
   totalPrice: { type: Number, required: true, default: 0.0 },
   isPaid: { type: Boolean, required: true, default: false },
   paidAt: { type: Date },

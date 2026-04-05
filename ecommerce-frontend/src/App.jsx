@@ -15,25 +15,27 @@ import Register from './pages/public/Register';
 // Private Pages
 import Cart from './pages/private/Cart';
 import Checkout from './pages/private/Checkout';
+import OrderDetails from './pages/private/OrderDetails';
 
 // Admin Pages
 import AdminDashboard from './pages/admin/AdminDashboard';
 import ProductList from './pages/admin/ProductList';
 import OrderList from './pages/admin/OrderList';
 import UserList from './pages/admin/UserList';
-import ProductEdit from './pages/admin/ProductEdit'; // ✅ ADD THIS
+import ProductEdit from './pages/admin/ProductEdit';
 
 function App() {
   const { isAuthenticated, isAdmin } = useAuth();
 
   return (
-    <Router>
+    <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <div className="flex flex-col min-h-screen">
         <Navbar />
         <Toaster position="top-right" />
         
         <main className="flex-grow container mx-auto px-4 py-8">
           <Routes>
+
             {/* Public Routes */}
             <Route path="/" element={<Home />} />
             <Route path="/product/:id" element={<ProductDetails />} />
@@ -69,11 +71,12 @@ function App() {
               element={isAuthenticated && isAdmin ? <UserList /> : <Navigate to="/" />} 
             />
 
-            {/* ✅ NEW: Product Edit Route */}
+            {/* Product Edit */}
             <Route 
               path="/admin/product/:id/edit" 
               element={isAuthenticated && isAdmin ? <ProductEdit /> : <Navigate to="/" />} 
             />
+
           </Routes>
         </main>
         

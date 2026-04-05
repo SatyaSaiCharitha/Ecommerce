@@ -1,3 +1,4 @@
+// ecommerce-frontend/src/pages/private/Checkout.jsx
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
@@ -8,7 +9,17 @@ import CheckoutSummary from '../../components/cart/CheckoutSummary';
 import toast from 'react-hot-toast';
 
 const Checkout = () => {
-  const { shippingAddress, cartItems, paymentMethod } = useCart();
+  // Destructure prices from useCart hook to send to the backend
+  const { 
+    shippingAddress, 
+    cartItems, 
+    paymentMethod, 
+    itemsPrice, 
+    shippingPrice, 
+    taxPrice, 
+    totalPrice 
+  } = useCart();
+  
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -28,23 +39,33 @@ const Checkout = () => {
 
     try {
       setLoading(true);
+
+      // Prepare order data with correct field mappings
       const orderData = await createOrder({
         orderItems: cartItems.map(item => ({
           title: item.title,
           qty: item.qty,
-          image: item.image,
+          // FIX: Access the first image's URL from the images array
+          image: item.images?.[0]?.url || '/images/placeholder.jpg', 
           price: item.price,
           product: item._id,
         })),
         shippingAddress: { address, city, postalCode, country },
         paymentMethod: paymentMethod || 'Stripe',
+        // FIX: Ensure prices calculated in useCart are sent to backend
+        itemsPrice,
+        shippingPrice,
+        taxPrice,
+        totalPrice,
       });
       
       dispatch(clearCartItems());
-      toast.success('Order Placed! Redirecting to payment...');
-      navigate(`/order/${orderData._id}`); // Route to OrderSuccess/Payment page
+      toast.success('Order Placed!');
+      navigate(`/order/${orderData._id}`); 
     } catch (err) {
-      toast.error('Failed to create order');
+      // Show the specific error message from the backend if available
+      const errMsg = err.response?.data?.message || 'Failed to create order';
+      toast.error(errMsg);
     } finally {
       setLoading(false);
     }
@@ -64,7 +85,6 @@ const Checkout = () => {
         </div>
       </div>
       <div className="w-full lg:w-1/3">
-        {/* We override the default button behavior of CheckoutSummary to call our placeOrderHandler instead of linking */}
         <div onClick={placeOrderHandler} className={loading ? 'opacity-50 pointer-events-none' : ''}>
           <CheckoutSummary buttonText="Place Order" nextRoute="#" disabled={loading} />
         </div>
