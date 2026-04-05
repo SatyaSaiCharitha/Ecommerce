@@ -1,0 +1,39 @@
+# Node modules
+node_modules/
+
+# Environment variables (VERY IMPORTANT 🔐)
+.env
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build files
+dist/
+build/
+
+# Temporary files
+tmp/
+temp/
+
+# Debug files
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage
+coverage/
+
+# IDE files
+.vscode/
+.idea/
+
+# Optional: ignore uploads (if storing locally)
+uploads/
